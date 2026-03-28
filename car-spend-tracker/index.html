@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Car Expense Tracker</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>Car Expense Tracker</h1>
+      <p>Track fuel, maintenance, insurance, and other car expenses.</p>
+    </header>
+
+    <section class="card form-card">
+      <h2>Add an expense</h2>
+      <form id="expense-form">
+        <label>
+          Date
+          <input type="date" id="date" required />
+        </label>
+        <label>
+          Category
+          <select id="category" required>
+            <option value="Fuel">Fuel</option>
+            <option value="Maintenance">Maintenance</option>
+            <option value="Insurance">Insurance</option>
+            <option value="Parking">Parking</option>
+            <option value="Tolls">Tolls</option>
+            <option value="Other">Other</option>
+          </select>
+        </label>
+        <label>
+          Amount
+          <input type="number" id="amount" step="0.01" min="0" placeholder="0.00" required />
+        </label>
+        <label>
+          Notes
+          <input type="text" id="notes" placeholder="e.g. oil change" />
+        </label>
+        <button type="submit">Add Expense</button>
+      </form>
+    </section>
+
+    <section class="card summary-card">
+      <h2>Summary</h2>
+      <div class="summary-grid">
+        <div>
+          <span>Total spent</span>
+          <strong id="total-spent">$0.00</strong>
+        </div>
+        <div>
+          <span>Fuel</span>
+          <strong id="fuel-total">$0.00</strong>
+        </div>
+        <div>
+          <span>Maintenance</span>
+          <strong id="maintenance-total">$0.00</strong>
+        </div>
+        <div>
+          <span>Insurance</span>
+          <strong id="insurance-total">$0.00</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="card list-card">
+      <div class="list-header">
+        <h2>Expense history</h2>
+        <button id="clear-expenses" class="secondary">Clear all</button>
+      </div>
+      <div id="expense-list" class="expense-list">
+        <p class="empty-state">No expenses yet. Add your first entry.</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
